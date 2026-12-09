@@ -1,11 +1,18 @@
 import { useEffect, useId, useState } from 'react'
 import logoDimas from '../../assets/figma/logo-dimas.png'
+import { Link, useLocation } from 'react-router-dom'
 
-const navLinks = ['Home', 'Produtos', 'Serviços', 'Contato']
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Produtos', to: '/produtos' },
+  { label: 'Serviços', to: '/servicos' },
+  { label: 'Contato', to: '/#contato' },
+]
 
 function Header() {
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const { pathname: caminho } = useLocation()
 
   // Fecha o menu com a tecla Esc.
   useEffect(() => {
@@ -24,27 +31,31 @@ function Header() {
   return (
     <header className="absolute left-1/2 top-0 z-30 h-[clamp(72px,7.3vw,100px)] w-[calc(100%-24px)] -translate-x-1/2 rounded-b-[clamp(24px,3.1vw,60px)] bg-[#000138] laptop:w-[78%]">
       <nav aria-label="Principal" className="flex h-full items-center justify-between px-[clamp(16px,9.3%,180px)]">
-        <a href="#" aria-label="DiMas, página inicial" className="shrink-0" onClick={closeMenu}>
+        <Link to="/" aria-label="DiMas, página inicial" className="shrink-0" onClick={closeMenu}>
           <img src={logoDimas} alt="DiMas" className="h-[clamp(36px,3.4vw,65px)] w-auto object-contain" />
-        </a>
+        </Link>
 
         {/* Links e botão: somente desktop/laptop */}
         <ul className="font-display hidden items-center gap-[10px] text-white laptop:flex laptop:text-[18px] desktop:text-[24px]">
           {navLinks.map((link) => (
-            <li key={link}>
-              <a href="#" className="whitespace-nowrap hover:underline">
-                {link}
-              </a>
+            <li key={link.label}>
+              <Link
+                to={link.to}
+                aria-current={link.to === caminho ? 'page' : undefined}
+                className="whitespace-nowrap hover:underline aria-[current=page]:underline"
+              >
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
 
-        <a
-          href="#"
+        <Link
+          to="/#contato"
           className="font-display hidden h-[clamp(34px,2.9vw,60px)] shrink-0 items-center justify-center rounded-full bg-[#3484f7] px-[clamp(16px,1.4vw,28px)] text-[18px] font-medium whitespace-nowrap text-white shadow-[3px_3px_5px_rgba(0,0,0,0.25)] hover:bg-[#2a6fd6] laptop:inline-flex laptop:text-[18px] desktop:text-[24px]"
         >
           Agende uma visita
-        </a>
+        </Link>
 
         {/* Hambúrguer: mobile e tablet */}
         <button
@@ -84,21 +95,26 @@ function Header() {
       >
         <ul className="font-display flex flex-col items-center gap-4 text-[16px] text-white tablet:text-[18px]">
           {navLinks.map((link) => (
-            <li key={link}>
-              <a href="#" onClick={closeMenu} className="whitespace-nowrap hover:underline">
-                {link}
-              </a>
+            <li key={link.label}>
+              <Link
+                to={link.to}
+                onClick={closeMenu}
+                aria-current={link.to === caminho ? 'page' : undefined}
+                className="whitespace-nowrap hover:underline aria-[current=page]:underline"
+              >
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
 
-        <a
-          href="#"
+        <Link
+          to="/#contato"
           onClick={closeMenu}
           className="font-display inline-flex h-12 w-full max-w-[280px] items-center justify-center rounded-full bg-[#3484f7] text-[16px] font-medium whitespace-nowrap text-white hover:bg-[#2a6fd6]"
         >
           Agende uma visita
-        </a>
+        </Link>
       </div>
     </header>
   )
