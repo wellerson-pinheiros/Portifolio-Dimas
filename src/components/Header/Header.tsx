@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import logoDimas from '../../assets/figma/logo-dimas.png'
+import logoDimas from '../../assets/images-convertidas-webp/logo-dimas.webp'
 import { Link, useLocation } from 'react-router-dom'
 
 const navLinks = [
@@ -32,7 +32,15 @@ function Header() {
     <header className="absolute left-1/2 top-0 z-30 h-[clamp(72px,7.3vw,100px)] w-[calc(100%-24px)] -translate-x-1/2 rounded-b-[clamp(24px,3.1vw,60px)] bg-[#000138] laptop:w-[78%]">
       <nav aria-label="Principal" className="flex h-full items-center justify-between px-[clamp(16px,9.3%,180px)]">
         <Link to="/" aria-label="DiMas, página inicial" className="shrink-0" onClick={closeMenu}>
-          <img src={logoDimas} alt="DiMas" className="h-[clamp(36px,3.4vw,65px)] w-auto object-contain" />
+          {/* data-logo-header: destino da animação do Preloader */}
+          <img
+            data-logo-header
+            src={logoDimas}
+            alt="DiMas"
+            width={560}
+            height={295}
+            className="h-[clamp(36px,3.4vw,65px)] w-auto object-contain"
+          />
         </Link>
 
         {/* Links e botão: somente desktop/laptop */}

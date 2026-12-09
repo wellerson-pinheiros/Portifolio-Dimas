@@ -4,6 +4,7 @@ import HomePage from './pages/Home'
 import ProdutosPage from './pages/Produtos'
 import ServicosPage from './pages/Servicos'
 import Footer from './components/Footer'
+import Preloader from './components/Preloader'
 
 const titulos: Record<string, string> = {
   '/': 'DiMas | Suporte técnico Onity',
@@ -32,6 +33,7 @@ function AjustesDeNavegacao() {
 function App() {
   return (
     <BrowserRouter>
+      <Preloader />
       <AjustesDeNavegacao />
       {/* Ultrawide trava o layout em 1920px, centralizado, sem ser responsivo. */}
       <div className="mx-auto w-full ultrawide:w-[1920px]">

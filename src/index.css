@@ -12,6 +12,50 @@
   --breakpoint-ultrawide: 1921px;
 
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Preloader: entrada da logo, "respiração" e barra de progresso. */
+  --animate-preloader-entrada: preloader-entrada 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-preloader-logo: preloader-logo 2.4s ease-in-out 0.8s infinite;
+  --animate-preloader-barra: preloader-barra 1.4s ease-in-out infinite;
+
+  @keyframes preloader-entrada {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes preloader-logo {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.82;
+      transform: scale(0.975);
+    }
+  }
+
+  @keyframes preloader-barra {
+    0% {
+      left: -40%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+}
+
+/* Enquanto o preloader está ativo, a logo do Header fica invisível (ocupando o mesmo espaço, sem CLS). */
+html[data-preloader] [data-logo-header] {
+  visibility: hidden;
 }
 
 html,
